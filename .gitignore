@@ -25,3 +25,6 @@ evals/results/
 
 # Deck build tools (Python venv, node modules, generated images)
 ppt/build/work/
+
+# Secret scan report (gitleaks)
+results.sarif

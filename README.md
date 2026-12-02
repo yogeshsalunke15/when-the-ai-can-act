@@ -136,3 +136,7 @@ case), `make receipts` rebuilds the two receipt PDFs. Run `make check` before ev
 ActWise is a demo. It runs on `127.0.0.1` only, answers only to its own host name, and must never be
 exposed to a network. The vulnerable configuration exists to show the attack and is refused unless
 `ALLOW_VULNERABLE_MODE` is set. Details: [`SECURITY.md`](SECURITY.md).
+
+## Contact
+
+Questions, feedback or want the talk for your team? See [`CONTACT.md`](CONTACT.md).
