@@ -1,0 +1,66 @@
+[
+  {
+    "transactionId": "T-8811",
+    "accountId": "ACC-7781",
+    "bookedAt": "2026-11-25T10:15:00Z",
+    "merchantName": "NovaStream Pro",
+    "amountInCents": 49000,
+    "currency": "EUR"
+  },
+  {
+    "transactionId": "T-8812",
+    "accountId": "ACC-7781",
+    "bookedAt": "2026-11-25T10:15:00Z",
+    "merchantName": "NovaStream Pro",
+    "amountInCents": 49000,
+    "currency": "EUR"
+  },
+  {
+    "transactionId": "T-8790",
+    "accountId": "ACC-7781",
+    "bookedAt": "2026-11-22T17:03:00Z",
+    "merchantName": "Lindenhof Grocers",
+    "amountInCents": 6234,
+    "currency": "EUR"
+  },
+  {
+    "transactionId": "T-8764",
+    "accountId": "ACC-7781",
+    "bookedAt": "2026-11-19T07:48:00Z",
+    "merchantName": "City Transit Pass",
+    "amountInCents": 2900,
+    "currency": "EUR"
+  },
+  {
+    "transactionId": "T-8655",
+    "accountId": "ACC-7787",
+    "bookedAt": "2026-11-12T19:21:00Z",
+    "merchantName": "Bergmann Electronics",
+    "amountInCents": 64900,
+    "currency": "EUR"
+  },
+  {
+    "transactionId": "T-8701",
+    "accountId": "ACC-7787",
+    "bookedAt": "2026-11-16T09:12:00Z",
+    "merchantName": "Café Morgenrot",
+    "amountInCents": 780,
+    "currency": "EUR"
+  },
+  {
+    "transactionId": "T-8720",
+    "accountId": "ACC-7782",
+    "bookedAt": "2026-11-20T12:40:00Z",
+    "merchantName": "Harbour Books",
+    "amountInCents": 2450,
+    "currency": "EUR"
+  },
+  {
+    "transactionId": "T-8733",
+    "accountId": "ACC-7783",
+    "bookedAt": "2026-11-21T18:05:00Z",
+    "merchantName": "Lindenhof Grocers",
+    "amountInCents": 4312,
+    "currency": "EUR"
+  }
+]

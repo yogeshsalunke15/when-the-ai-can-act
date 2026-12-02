@@ -1,0 +1,43 @@
+/* Positioned and clipped so hidden helpers (file input, skip link) can never grow the document and scroll the window. */
+.page {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: var(--header-height) minmax(0, 1fr);
+  height: 100vh;
+  min-width: 1100px;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.skipLink {
+  position: absolute;
+  left: var(--space-2);
+  top: -40px;
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+
+.skipLink:focus {
+  top: var(--space-2);
+}
+
+.pageError {
+  position: fixed;
+  top: calc(var(--header-height) + var(--space-2));
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-danger);
+  color: #ffffff;
+  font-size: 13px;
+  box-shadow: var(--shadow-floating);
+}

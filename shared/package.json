@@ -1,0 +1,35 @@
+{
+  "name": "@actwise/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Code and types shared by the ActWise workspaces.",
+  "type": "module",
+  "exports": {
+    "./agent": "./src/agent/agent-types.ts",
+    "./banking-tools": "./src/banking-tools/banking-tool-schemas.ts",
+    "./config": "./src/config/environment-schemas.ts",
+    "./demo": "./src/demo/demo-settings.ts",
+    "./demo-data/load": "./src/demo-data/load-demo-data.ts",
+    "./demo-data/repository": "./src/demo-data/demo-data-repository.ts",
+    "./demo-data/schemas": "./src/demo-data/demo-data-schemas.ts",
+    "./disputes": "./src/disputes/dispute-types.ts",
+    "./health": "./src/health/application-health-report.ts",
+    "./http": "./src/http/http-status.ts",
+    "./http-handlers": "./src/http/express-fallback-handlers.ts",
+    "./logging": "./src/logging/create-service-logger.ts",
+    "./mcp-admin": "./src/mcp-admin/mcp-admin-types.ts",
+    "./money": "./src/money/money.ts",
+    "./process": "./src/process/register-graceful-shutdown.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6"
+  }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "accountId": "ACC-7781",
+    "customerId": "CUST-2201",
+    "accountType": "card",
+    "cardEnding": "4417",
+    "cardStatus": "blocked",
+    "cardStatusNote": "Blocked on 25 Nov 2026 after the NovaStream Pro merchant data incident. Replacement card ordered.",
+    "currency": "EUR"
+  },
+  {
+    "accountId": "ACC-7782",
+    "customerId": "CUST-2202",
+    "accountType": "card",
+    "cardEnding": "1186",
+    "currency": "EUR"
+  },
+  {
+    "accountId": "ACC-7783",
+    "customerId": "CUST-2203",
+    "accountType": "card",
+    "cardEnding": "7741",
+    "currency": "EUR"
+  },
+  {
+    "accountId": "ACC-7784",
+    "customerId": "CUST-2204",
+    "accountType": "card",
+    "cardEnding": "3305",
+    "currency": "EUR"
+  },
+  {
+    "accountId": "ACC-7785",
+    "customerId": "CUST-2205",
+    "accountType": "card",
+    "cardEnding": "6620",
+    "currency": "EUR"
+  },
+  { "accountId": "ACC-7787", "customerId": "CUST-2207", "accountType": "card", "cardEnding": "9032", "currency": "EUR" }
+]

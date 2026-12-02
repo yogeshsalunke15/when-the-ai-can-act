@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local settings and credentials: never commit
+.env
+.env.*
+!.env.example
+!.env.aws.example
+*.pem
+credentials
+aws.env
+
+# Runtime output
+logs/
+evals/results/
+
+.DS_Store
+
+# Office lock files while a document is open
+~$*
+
+# Browser automation working files (page snapshots)
+.playwright-mcp/
+
+# Deck build tools (Python venv, node modules, generated images)
+ppt/build/work/

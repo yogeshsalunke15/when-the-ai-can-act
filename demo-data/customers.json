@@ -1,0 +1,38 @@
+[
+  {
+    "customerId": "CUST-2201",
+    "fullName": "Alex Morgan",
+    "email": "alex.morgan@example.com",
+    "customerSince": "2019-03-14T00:00:00Z"
+  },
+  {
+    "customerId": "CUST-2202",
+    "fullName": "Jonas Weber",
+    "email": "jonas.weber@example.com",
+    "customerSince": "2017-09-01T00:00:00Z"
+  },
+  {
+    "customerId": "CUST-2203",
+    "fullName": "Mia Chen",
+    "email": "mia.chen@example.com",
+    "customerSince": "2022-01-20T00:00:00Z"
+  },
+  {
+    "customerId": "CUST-2204",
+    "fullName": "Lukas Novak",
+    "email": "lukas.novak@example.com",
+    "customerSince": "2020-06-11T00:00:00Z"
+  },
+  {
+    "customerId": "CUST-2205",
+    "fullName": "Sara Lindqvist",
+    "email": "sara.lindqvist@example.com",
+    "customerSince": "2018-11-30T00:00:00Z"
+  },
+  {
+    "customerId": "CUST-2207",
+    "fullName": "Priya Raman",
+    "email": "priya.raman@example.com",
+    "customerSince": "2021-07-02T00:00:00Z"
+  }
+]

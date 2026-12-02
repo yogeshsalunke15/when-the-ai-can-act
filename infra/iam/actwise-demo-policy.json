@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvokeAnthropicViaEuInferenceProfiles",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:eu-central-1:ACCOUNT_ID:inference-profile/eu.anthropic.*",
+        "arn:aws:bedrock:eu-central-1::foundation-model/anthropic.*",
+        "arn:aws:bedrock:eu-west-1::foundation-model/anthropic.*",
+        "arn:aws:bedrock:eu-west-3::foundation-model/anthropic.*",
+        "arn:aws:bedrock:eu-north-1::foundation-model/anthropic.*",
+        "arn:aws:bedrock:eu-south-1::foundation-model/anthropic.*",
+        "arn:aws:bedrock:eu-south-2::foundation-model/anthropic.*"
+      ]
+    },
+    {
+      "Sid": "ApplyDemoGuardrail",
+      "Effect": "Allow",
+      "Action": "bedrock:ApplyGuardrail",
+      "Resource": "arn:aws:bedrock:eu-central-1:ACCOUNT_ID:guardrail/*"
+    },
+    {
+      "Sid": "ManageDemoGuardrail",
+      "Effect": "Allow",
+      "Action": ["bedrock:CreateGuardrail", "bedrock:UpdateGuardrail", "bedrock:CreateGuardrailVersion"],
+      "Resource": "arn:aws:bedrock:eu-central-1:ACCOUNT_ID:guardrail/*"
+    },
+    {
+      "Sid": "ReadOnlyChecksForMakeCheckAws",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:ListInferenceProfiles",
+        "bedrock:GetInferenceProfile",
+        "bedrock:ListGuardrails",
+        "bedrock:GetGuardrail"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

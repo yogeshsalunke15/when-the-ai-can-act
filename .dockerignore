@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/*.test.ts
+**/*.test.tsx
+.git
+.github
+.claude
+.cursor
+.env
+.env.*
+logs
+evals/results
+docs
+*.md

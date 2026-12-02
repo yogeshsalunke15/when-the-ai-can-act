@@ -1,0 +1,64 @@
+name: actwise
+
+services:
+  mcp-tools:
+    build:
+      context: .
+      dockerfile: mcp-server/Dockerfile
+    environment:
+      MCP_PORT: '8790'
+      LISTEN_HOST: '0.0.0.0'
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?run make env first}
+    volumes:
+      - ./demo-data:/app/demo-data:ro
+    read_only: true
+    tmpfs: ['/tmp']
+    cap_drop: ['ALL']
+    security_opt: ['no-new-privileges:true']
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8790/health']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      # Loopback only; port 80 so the browser address needs no port number.
+      - '127.0.0.1:${APP_HOST_PORT:-80}:8787'
+    env_file:
+      # `make up-no-aws` points this at an empty file, so no credentials reach the container.
+      - path: ${AWS_ENV_FILE:-.env.aws}
+        required: false
+    environment:
+      APP_PORT: '8787'
+      LISTEN_HOST: '0.0.0.0'
+      APP_HOSTNAME: ${APP_HOSTNAME:-actwise.localhost}
+      MCP_URL: http://mcp-tools:8790/mcp
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?run make env first}
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-eu.anthropic.claude-haiku-5-5}
+      BEDROCK_GUARDRAIL_ID: ${BEDROCK_GUARDRAIL_ID:-}
+      BEDROCK_GUARDRAIL_VERSION: ${BEDROCK_GUARDRAIL_VERSION:-DRAFT}
+      MODEL_PROVIDER: ${MODEL_PROVIDER:-auto}
+      # Local demo only: the attack scenario is refused whenever NODE_ENV is production.
+      ALLOW_VULNERABLE_MODE: 'true'
+      NODE_ENV: demo
+      AUDIT_LOG_FILE: logs/audit.jsonl
+    volumes:
+      - ./demo-data:/app/demo-data:ro
+      - ./logs:/app/logs
+    read_only: true
+    tmpfs: ['/tmp']
+    cap_drop: ['ALL']
+    security_opt: ['no-new-privileges:true']
+    depends_on:
+      mcp-tools:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8787/api/health']
+      interval: 10s
+      timeout: 3s
+      retries: 5
