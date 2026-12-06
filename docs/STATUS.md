@@ -149,6 +149,6 @@ conversations, approvals, audit view and ledger.
 | # | Item | Notes |
 |---|---|---|
 | 1 | Slides (P8) | **Final** (2 Dec): `ppt/When_the_AI_Can_Act_graphite.pptx`, 30 slides (20 presented, further reading, 9 hidden backups B1–B9), speaker notes on every slide; speaker script `ppt/When_the_AI_Can_Act_speaker_script.md`. Slide list, sources and builder: `ppt/README.md` |
-| 2 | Public repository | **Published 2 Dec** at https://github.com/yogeshsalunke15/when-the-ai-can-act; CI green. Identifiers removed (the IAM policy uses an `ACCOUNT_ID` placeholder). License (6 Dec): proprietary, all rights reserved (`LICENSE`). Listed on the M8ven Trust Index (Verified Publisher, GitHub App re-checks every push); badge in README; all six MCP tools declare all four tool hints |
+| 2 | Public repository | **Published 2 Dec** at https://github.com/yogeshsalunke15/when-the-ai-can-act; CI green. Identifiers removed (the IAM policy uses an `ACCOUNT_ID` placeholder). License (6 Dec): MIT, copyright Yogesh Salunke (`LICENSE`). Listed on the M8ven Trust Index (Verified Publisher, GitHub App re-checks every push); badge in README; all six MCP tools declare all four tool hints |
 | 3 | Not built from the plan | `learn/` lesson scripts (P2/P3): the agent loop went straight into `api/`; optional |
 | 4 | Optional AWS tidy-up | Remove the guardrail create/update rights from the IAM policy once the guardrail is final |
