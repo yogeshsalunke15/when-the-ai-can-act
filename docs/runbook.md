@@ -107,8 +107,3 @@ Bedrock checks on or off for the current scenario (the guardrail in AWS is not c
 scenario restores its default: off in Attack simulation, on in Protected. Use it to show
 that the quiet note passes the guardrail: Attack simulation with guardrails on still loses EUR 490, and
 Protected with guardrails off still sends EUR 0.
-
-## 4. After the talk
-
-Delete the `actwise-demo` access key and IAM user in AWS, then delete `.env.aws` and the
-downloaded access key CSV file from the Mac.

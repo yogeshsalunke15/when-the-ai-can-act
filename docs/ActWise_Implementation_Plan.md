@@ -55,18 +55,18 @@ model sits in AWS and only ever *proposes* the next step.
 
 ### 2. Where it runs
 
-Two containers on your Mac (only reachable from your Mac), one AWS account
+Two containers on your laptop (only reachable from your laptop), one AWS account
 for the model and guardrails. Credentials never enter a file or the browser.
 
 ```text
   You (browser)
      │ http://actwise.localhost
      ▼
-┌─ Your Mac · Docker Compose · 127.0.0.1 only ────────────────┐
+┌─ Your laptop · Docker Compose · 127.0.0.1 only ─────────────┐
 │ ┌─ app container ──────────────┐   ┌─ mcp-tools container ┐ │
 │ │ web UI (React)               │   │ MCP server, 6 tools  │ │
 │ │ api: agent loop              │   │ simulated actions    │ │
-│ │      policy gate ─────────   │──►│ no port to the Mac   │ │
+│ │      policy gate ─────────   │──►│ no port to the host  │ │
 │ │      approvals · guardrails  │   │ reads demo-data/     │ │
 │ │      audit → logs/           │   │                      │ │
 │ └──────────────────────────────┘   └──────────────────────┘ │
@@ -223,7 +223,7 @@ Layers    A input guardrail · B system prompt · C content guardrail · D polic
 | Model access    | Amazon Bedrock **Converse API** with tool use; same model and temperature 0 for every run                     |
 | Guardrails      | Bedrock Guardrails as **layer C** (content checks on what the agent reads); never the only control            |
 | Tool protocol   | Real **MCP server** (official TypeScript SDK) over **Streamable HTTP** in its own container                   |
-| Runtime         | **Docker Compose** on the Mac: `app` (web UI + backend in one container) and `mcp-tools`; only Bedrock in AWS |
+| Runtime         | **Docker Compose** on the laptop: `app` (web UI + backend in one container) and `mcp-tools`; only Bedrock in AWS |
 | Language        | TypeScript everywhere (Node.js 26 LTS, React 19, Vite 8, Express 5); rules in `docs/coding-standards.md`      |
 | Hosting         | Local only for the talk; AWS mapping documented (section 17)                                                  |
 
@@ -244,7 +244,7 @@ public hosting, a full core-banking data model, multi-user support.
 
 ```mermaid
 flowchart LR
-  subgraph MAC["Your Mac — Docker Compose (bound to 127.0.0.1 only)"]
+  subgraph MAC["Your laptop — Docker Compose (bound to 127.0.0.1 only)"]
     direction LR
     BROWSER["Browser"] -->|"localhost:8787"| APP
     subgraph APP["app container"]
@@ -839,7 +839,7 @@ scenario tests, Docker image builds. No AWS credentials in CI.
 | `audit.jsonl` | CloudWatch Logs / CloudTrail with alerting |
 | Guardrail as JSON | Same guardrail via IaC (CDK/Terraform) + org-level enforcement |
 
-Verify current AgentCore feature availability and region support before presenting.
+AgentCore features and region support change often; check the current AWS documentation before relying on them.
 
 ## 18. Implementation phases
 

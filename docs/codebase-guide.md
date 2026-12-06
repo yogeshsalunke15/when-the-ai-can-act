@@ -13,12 +13,12 @@ this guide shows where and how they are applied. Diagrams: [`architecture/README
 | `mcp-server/`                                        | MCP tool server: the six banking tools, simulated ledger, receipts                 | `mcp-tools` container            |
 | `shared/`                                            | Types, zod schemas and helpers used by more than one workspace                     | imported by the others           |
 | `demo-data/`                                         | Synthetic fixtures (JSON), the two receipt PDFs and their build script             | mounted read-only into both      |
-| `evals/`                                             | Live eval against Bedrock (`make eval`); results in `evals/results/` (git-ignored) | your Mac                         |
-| `infra/`                                             | IAM policy, guardrail definition, AWS check and guardrail scripts                  | your Mac / AWS                   |
+| `evals/`                                             | Live eval against Bedrock (`make eval`); results in `evals/results/` (git-ignored) | your machine                         |
+| `infra/`                                             | IAM policy, guardrail definition, AWS check and guardrail scripts                  | your machine / AWS                   |
 | `docs/`                                              | Status, plan, runbook, ADRs, architecture, this guide                              | —                                |
 | `learn/`                                             | Planned lesson scripts; empty                                                      | —                                |
 | `logs/`                                              | `audit.jsonl` written by the api (git-ignored)                                     | mounted into `app`               |
-| `Makefile`                                           | Every command: `make help` lists them                                              | your Mac                         |
+| `Makefile`                                           | Every command: `make help` lists them                                              | your machine                         |
 | `docker-compose.yml`, `Dockerfile`, `mcp-server/Dockerfile` | The two containers and their hardening                                      | Docker                           |
 | `AGENTS.md`, `CLAUDE.md`, `.cursor/`, `.github/copilot-instructions.md`, `.claude/skills/` | Instructions for AI coding agents | —                         |
 

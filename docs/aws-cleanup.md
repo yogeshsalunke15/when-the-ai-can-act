@@ -1,7 +1,7 @@
-# AWS cleanup after the talk
+# Removing the demo's AWS resources
 
-Run this once the talk is over. It removes everything the demo created in AWS and the local key
-files. All AWS resources are in region **eu-central-1** unless noted. Sign in to the AWS console
+Run this when you no longer need the live demo. It removes everything the demo created in AWS and the
+local key file. All AWS resources are in region **eu-central-1** unless noted. Sign in to the AWS console
 with your normal admin access (not the `actwise-demo` user: it has no console access).
 
 Order matters: turn off logging first, so the log group and role are no longer in use when you
@@ -50,7 +50,7 @@ Keep it if you want to run the demo again later; it costs nothing while unused.
 rm .env.aws   # run from the repository root
 ```
 
-Also delete the access key CSV you downloaded when the key was created (usually in `~/Downloads`).
+If you downloaded the access key as a CSV file when you created it, delete that file too.
 If you deleted the guardrail, remove its ID from `.env` (or run `make env` again).
 
 ## 7. Check nothing is left

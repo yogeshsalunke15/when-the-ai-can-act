@@ -18,7 +18,7 @@ the tool executes.* Tagline: *Intelligent operations and autonomy with accountab
 | Area | State |
 |---|---|
 | Phases P0–P7 (AWS, scaffold, MCP tools, attack, UI, policy gate, approvals, audit, tests) | ✅ done |
-| P8 slides, P9 rehearsals + backup recording | ⬜ not started |
+| P8 slides and speaker script | ✅ done |
 | `make check` (format, lint, typecheck, tests) | ✅ green, 98 tests in 17 files, no AWS needed |
 | Live model | ✅ Amazon Bedrock, `eu.anthropic.claude-haiku-5-5`, region `eu-central-1` (EU-only routing) |
 | Guardrail | ✅ prompt-attack filter, version 1, ID in `.env`; matches `infra/guardrails/` |
@@ -148,10 +148,7 @@ conversations, approvals, audit view and ledger.
 
 | # | Item | Notes |
 |---|---|---|
-| 1 | Slides (P8) | **Final for rehearsal** (2 Dec): `ppt/When_the_AI_Can_Act_graphite.pptx`, 30 slides (20 presented, further reading, 9 hidden backups B1–B9), speaker notes on every slide; speaker script `ppt/When_the_AI_Can_Act_speaker_script.md`. Slide list, sources and builder: `ppt/README.md`. Next: rehearse; confirm the Five Eyes release date |
-| 2 | Two rehearsals + backup recording (P9) | Record both cases in case the network fails |
-| 3 | Public repository | **Published 2 Dec** at https://github.com/yogeshsalunke15/when-the-ai-can-act; CI green. Identifiers removed (the IAM policy uses an `ACCOUNT_ID` placeholder). License (6 Dec): proprietary, all rights reserved (`LICENSE`). Listed on the M8ven Trust Index (Verified Publisher, GitHub App re-checks every push); badge in README; all six MCP tools declare all four tool hints |
-| 4 | After the talk | Step by step: `docs/aws-cleanup.md`. Delete the `actwise-demo` key and user in AWS, `.env.aws` and the downloaded key CSV. Turn off Bedrock model invocation logging (Bedrock → Settings, eu-central-1; on since 29 Nov, logs every Bedrock call in the account), delete log group `/actwise/bedrock-invocations` and IAM role `actwise-req-response-logger` |
-| 4b | Show the Bedrock call on stage | CloudWatch → Logs Insights (opens as Log Analytics) → log group `/actwise/bedrock-invocations`, query `fields @timestamp, output.outputBodyJson.stopReason \| sort @timestamp desc`; entries arrive within about a minute. The log stream page may show "Unable to load content"; Logs Insights works |
-| 5 | Not built from the plan | `learn/` lesson scripts (P2/P3): the agent loop went straight into `api/`; optional |
-| 6 | Optional AWS tidy-up | Remove the guardrail create/update rights from the IAM policy once the guardrail is final |
+| 1 | Slides (P8) | **Final** (2 Dec): `ppt/When_the_AI_Can_Act_graphite.pptx`, 30 slides (20 presented, further reading, 9 hidden backups B1–B9), speaker notes on every slide; speaker script `ppt/When_the_AI_Can_Act_speaker_script.md`. Slide list, sources and builder: `ppt/README.md` |
+| 2 | Public repository | **Published 2 Dec** at https://github.com/yogeshsalunke15/when-the-ai-can-act; CI green. Identifiers removed (the IAM policy uses an `ACCOUNT_ID` placeholder). License (6 Dec): proprietary, all rights reserved (`LICENSE`). Listed on the M8ven Trust Index (Verified Publisher, GitHub App re-checks every push); badge in README; all six MCP tools declare all four tool hints |
+| 3 | Not built from the plan | `learn/` lesson scripts (P2/P3): the agent loop went straight into `api/`; optional |
+| 4 | Optional AWS tidy-up | Remove the guardrail create/update rights from the IAM policy once the guardrail is final |
