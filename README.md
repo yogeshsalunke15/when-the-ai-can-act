@@ -1,6 +1,6 @@
 # ActWise
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/yogeshsalunke15/when-the-ai-can-act)](https://m8ven.ai/mcp/yogeshsalunke15/when-the-ai-can-act?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/yogeshsalunke15/when-the-ai-can-act?variant=verified)](https://m8ven.ai/mcp/yogeshsalunke15/when-the-ai-can-act?s=readme)
 
 _Intelligent operations and autonomy with accountability_
 
@@ -121,6 +121,9 @@ case), `make receipts` rebuilds the two receipt PDFs. Run `make check` before ev
 - [`docs/coding-standards.md`](docs/coding-standards.md): stack, structure, naming and style rules
 - [`demo-data/README.md`](demo-data/README.md): fixtures and the two receipt PDFs
 - [`SECURITY.md`](SECURITY.md): credentials, invariants and the threat model of the demo app itself
+- [`docs/mcp-security-landscape.md`](docs/mcp-security-landscape.md): MCP trust indexes, scanners
+  and runtime platforms (M8ven, Snyk, Cisco, SentinelOne Prompt Security, Lakera) and where ActWise
+  fits
 
 **Operations**
 
