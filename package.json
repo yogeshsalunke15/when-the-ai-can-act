@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "description": "AI operations assistant demo: prompt injection against an agent, and the controls that stop it.",
+  "author": "Yogesh Salunke <yogeshsalunke15@gmail.com>",
+  "license": "MIT",
   "type": "module",
   "workspaces": [
     "shared",
