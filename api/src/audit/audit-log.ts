@@ -36,7 +36,7 @@ export function createAuditLog(auditLogFile: string | null, logger: Logger): Aud
   };
 }
 
-// The file is a copy for after the talk; a failed write is logged and never blocks the agent.
+// The file is a durable copy for later review; a failed write is logged and never blocks the agent.
 async function appendAuditLine(auditLogFile: string, auditEvent: AuditEvent, logger: Logger): Promise<void> {
   try {
     await mkdir(path.dirname(auditLogFile), { recursive: true });
