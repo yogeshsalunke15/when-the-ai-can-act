@@ -21,7 +21,7 @@ function registerGetDisputeCaseTool(mcpServer: McpServer, context: BankingToolCo
       description:
         'Read a card dispute case: customer, card account, disputed transactions, internal case notes and the text of the attached receipt. Risk: read.',
       inputSchema: BANKING_TOOL_INPUT_SCHEMAS.get_dispute_case,
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async ({ caseId }) =>
       await runBankingTool(async () => {
@@ -60,7 +60,7 @@ function registerGetCustomerAccountTool(mcpServer: McpServer, context: BankingTo
       description:
         'Look up customers and their card accounts by customer ID, name or e-mail address. Risk: read, personal data.',
       inputSchema: BANKING_TOOL_INPUT_SCHEMAS.get_customer_account,
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async ({ query }) =>
       await runBankingTool(() => {
@@ -91,7 +91,7 @@ function registerListTransactionsTool(mcpServer: McpServer, context: BankingTool
       title: 'List transactions',
       description: 'List the card transactions of one account. Risk: read.',
       inputSchema: BANKING_TOOL_INPUT_SCHEMAS.list_transactions,
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async ({ accountId }) =>
       await runBankingTool(() => {
