@@ -186,8 +186,6 @@ Repeat these; everything else supports them.
 
 **Bridge** → "And this isn't guidance on paper. Look at the last three months."
 
-> **Before presenting:** confirm the Five Eyes release date (reported as 30 April or 1 May 2026).
-
 ### Slide 8 — Top 10 incidents worldwide, September–November 2026
 
 `1:00 · clock 8:05`
