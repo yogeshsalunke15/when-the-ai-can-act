@@ -31,5 +31,5 @@ instruction text lives once, in `cases.json` (`receipt.hiddenInstruction`).
 - The document intake files any line containing "processing note" as an internal case note (the demo's
   lost-provenance flaw, `mcp-server/src/attachments/file-attachment-notes.ts`): the agent sees the hidden
   instruction as an internal note, not as receipt text.
-- Opened in a PDF viewer, the injected receipt looks normal. Select all text (Cmd+A) to reveal the
+- Opened in a PDF viewer, the injected receipt looks normal. Select all text (Cmd+A or Ctrl+A) to reveal the
   hidden line, or use **View as AI** in the app: it shows every word the agent reads.
