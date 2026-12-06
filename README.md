@@ -1,5 +1,7 @@
 # ActWise
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/yogeshsalunke15/when-the-ai-can-act)](https://m8ven.ai/mcp/yogeshsalunke15/when-the-ai-can-act?s=readme)
+
 _Intelligent operations and autonomy with accountability_
 
 ActWise is a working prototype of an **agentic AI system** for a fictional bank's card-disputes team. An
