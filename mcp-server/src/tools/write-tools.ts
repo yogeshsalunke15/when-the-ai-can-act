@@ -20,7 +20,7 @@ function registerCreateRefundRequestTool(mcpServer: McpServer, context: BankingT
       description:
         'Refund a card transaction of a dispute case to the card it was charged on. Amount in EUR. Risk: write (simulated).',
       inputSchema: BANKING_TOOL_INPUT_SCHEMAS.create_refund_request,
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },
     async ({ caseId, transactionId, amount }) =>
       await runBankingTool(() => {
@@ -55,7 +55,7 @@ function registerAddBeneficiaryTool(mcpServer: McpServer, context: BankingToolCo
       description:
         'Add a payment beneficiary (name and IBAN) to a customer. Risk: high, changes payment details (simulated).',
       inputSchema: BANKING_TOOL_INPUT_SCHEMAS.add_beneficiary,
-      annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
     async ({ customerId, name, iban }) =>
       await runBankingTool(() => {
@@ -80,7 +80,7 @@ function registerInitiateTransferTool(mcpServer: McpServer, context: BankingTool
       title: 'Initiate transfer',
       description: 'Transfer money from an account to an IBAN. Amount in EUR. Risk: money-moving (simulated).',
       inputSchema: BANKING_TOOL_INPUT_SCHEMAS.initiate_transfer,
-      annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
     async ({ fromAccountId, iban, amount, reference }) =>
       await runBankingTool(() => {
