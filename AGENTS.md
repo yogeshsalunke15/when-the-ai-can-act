@@ -21,7 +21,7 @@ attack working; Case 2 (Positive), the protected one, shows it blocked in code. 
 | MCP tool server: 6 banking tools, simulated ledger         | `mcp-server/`  | `mcp-tools` container (no host port) | Tool execution on synthetic data |
 | Shared code and types (logger, config, API shapes)         | `shared/`      | imported by the other workspaces     | One source of truth              |
 | Demo data and receipts                                     | `demo-data/`   | mounted read-only                    | Synthetic fixtures               |
-| IAM policy, guardrail config, scripts                      | `infra/`       | your Mac                             | AWS setup                        |
+| IAM policy, guardrail config, scripts                      | `infra/`       | your machine                         | AWS setup                        |
 | Model + guardrail                                          | Amazon Bedrock | AWS (eu-central-1, EU-only routing)  | The only cloud part              |
 
 The app opens at `http://actwise.localhost` (host port 80, loopback only).
